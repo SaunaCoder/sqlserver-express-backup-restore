@@ -8,7 +8,7 @@ CREATE TABLE dbo.Orders (
     -- BIGINT because at 1M rows a day, we will reach the max value of INT in ~6 years
     Id BIGINT IDENTITY(1,1) NOT NULL,
     CustomerId INT NOT NULL,
-    -- UTCDATETIME2 is used to avoid timezone issues
+    -- UTC avoids daylight saving and time zone issues
     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Orders_CreatedAt DEFAULT SYSUTCDATETIME(),
     CONSTRAINT PK_Orders PRIMARY KEY CLUSTERED (Id)
 );

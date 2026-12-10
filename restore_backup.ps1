@@ -1,3 +1,6 @@
+# Restores deleted rows of one table from the latest backup.
+# Assumes an identity key column named Id. Rows changed by UPDATE are not reverted.
+
 [CmdletBinding()]
 param (
     [Parameter(Mandatory = $true)]
@@ -54,10 +57,7 @@ try {
     if (-not $columns) { throw "Table dbo.$TableName not found in $Database" }
     $colList = ($columns.name | ForEach-Object { "[$_]" }) -join ', '
 
-    <#
-        Use a single INSERT statement with a WHERE NOT EXISTS clause to restore only the missing rows from the restored database to the original database.
-        This avoids duplicates and ensures that only new rows are added
-    #>
+    # Copy back only rows missing from the live table: rows inserted after the backup stay and nothing is duplicated
     $insertQuery = @"
         SET IDENTITY_INSERT [dbo].[$TableName] ON;
 
